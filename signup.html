@@ -1,0 +1,115 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>signup</title>
+	<style>
+	h1,form{
+		
+		text-align:center;
+	}
+.card{
+		padding:10px;
+		background-color:white;
+		border-radius:40px;
+                border-style:solid;
+}
+
+
+	body{
+		font-family:verdana;
+		position:relative;
+                top:60px;
+		left:400px;
+		width:450px;
+		height:800px;
+		background-image:url("background.jfif");
+		background-size:cover;
+
+
+	}
+		
+</style>
+</head>
+<body>	
+<div class="card">
+<h1>SIGN-UP</h1>
+<form action="signup.php" method="POST">
+	<div class="name"><label>Frist Name</label>
+	<input type="text" name="firstName"><br><br></div>
+
+	<div class="surname"><label>Last Name</label>
+	<input type="text" name="lastName"><br><br></div>
+
+	<label>Username</label>
+	<input type="text" name="username"><br><br>
+
+	<label>Email</label>
+	<input type="email" name="email"><br><br>
+
+	<div class="pswd"><label>Password</label>
+	<input type="Password" name="password"><br><br></div>
+
+	<label>Gender:</label>
+	<input type="radio" id="m" name="gender" value="Male"> Male
+	<input type="radio" id="f" name="gender" value="Female"> Female
+	<input type="radio" id="o" name="gender" value="Others"> Others<br><br>
+
+	<label>Date of birth:</label>
+	<input type="date"><br><br>
+
+	<label>Contact Number:</label>
+	<input type="number"><br><br>
+
+	<label>Aadhar Card Copy in PDF format</label>
+	<input type="file"><br><br>
+
+	<label>Photo Copy</label>
+	<input type="image"><br><br>
+	
+	<label>Choose your Country:</label>
+	<select>
+		<option value="America">America</option>
+		<option value="Brazil">Brazil</option>
+		<option value="Canada">Canada</option>
+		<option value="China">China</option>
+		<option value="India">India</option>
+		<option value="Russia">Russia</option>
+	</select><br><br>
+
+	<label>Select favourite color:</label>
+	<input type="color"><br><br>
+
+	<label>Select Favourite Sports</label><br>
+	<input type="checkbox" id="f" name="foot" value="Football">Football<br>
+	<input type="checkbox" id="v" name="volley" value="Volleyball">Volleyball<br>
+	<input type="checkbox" id="b" name="bas" value="Basketball">Basketball<br>
+	<input type="checkbox" id="c" name="cri" value="Cricket">Cricket<br><br>
+
+
+	
+	<label>Height in centimeter(between 50 to 250):</label>
+	<input type="range" id="hei" name="height" min="50" max="250">
+
+	<label>Search</label>
+	<input type="search"><br><br>
+
+	<label>Time of sign-up</label>
+	<input type="time"><br><br>
+
+	<label>Date and Time of Sign up</label>
+	<input type="datetime-local"><br><br>
+
+
+	<label>Whatsapp Link:</label>
+	<input type ="url"><br><br>	
+
+	<input type="checkbox" id="i" name="confirm" value=" ">I have read and agree to the privacy policy,terms of service and community guidelines.<br><br>
+
+	<div class="submit"><label></label>
+	<input type="submit">
+	<input type="reset"><br><br></div>
+	
+</form>
+</div>
+</body>
+</html>

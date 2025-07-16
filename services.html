@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+    <title>Stadium Food System Service</title>
+    <link rel="stylesheet" href="services.css">
+</head>
+<body>
+
+    <header>
+        <h1>Stadium Food Ordering System</h1>
+    </header>
+
+    <main>
+        <section id="menu">
+            <h2>Available Food Items</h2>
+
+            
+            <div class="food-item" data-id="1">
+                <h3>Pizza</h3>
+                <img src="f1.jfif" alt="Pizza" class="food-image">
+                <div>
+                    <label>
+                        <input type="radio" name="pizza-type" value="veg" data-price="200" checked> Veg (Rs.200)
+                    </label>
+                    <label>
+                        <input type="radio" name="pizza-type" value="nonveg" data-price="300"> Non-Veg (Rs.300)
+                    </label>
+                </div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            
+            <div class="food-item" data-id="2">
+                <h3>Burger</h3>
+                <img src="f2.jfif" alt="Burger" class="food-image">
+                <div>
+                    <label>
+                        <input type="radio" name="burger-type" value="veg" data-price="280" checked> Veg (Rs.280)
+                    </label>
+                    <label>
+                        <input type="radio" name="burger-type" value="nonveg" data-price="310"> Non-Veg (Rs.310)
+                    </label>
+                </div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+           
+            <div class="food-item" data-id="3">
+                <h3>Sandwich</h3>
+                <img src="f3.jfif" alt="Sandwich" class="food-image">
+                <div>
+                    <label>
+                        <input type="radio" name="Sandwich-type" value="veg" data-price="100" checked> Veg (Rs.100)
+                    </label>
+                    <label>
+                        <input type="radio" name="Sandwich-type" value="nonveg" data-price="150"> Non-Veg (Rs.150)
+                    </label>
+                </div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            
+            <div class="food-item" data-id="4">
+                <h3>Pepsi</h3>
+                <img src="f4.jfif" alt="pepsi" class="food-image">
+                <div>
+                    <label>
+                        <input type="radio" name="pepsi-size" value="small" data-price="40" checked> Small (Rs.40)
+                    </label>
+                    <label>
+                        <input type="radio" name="pepsi-size" value="large" data-price="60"> Large (Rs.60)
+                    </label>
+                </div>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            
+            <div class="food-item" data-id="5">
+                <h3>Fries</h3>
+                <img src="f5.jfif" alt="Fries" class="food-image">
+                <label>
+                    <input type="radio" name="fries-size" value="regular" data-price="50" checked> Regular (Rs.50)
+                </label>
+                <label>
+                    <input type="radio" name="fries-size" value="large" data-price="80"> Large (Rs.80)
+                </label>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            
+            <div class="food-item" data-id="6">
+                <h3>Nachos</h3>
+                <img src="f6.jfif" alt="nachos" class="food-image">
+                <label>
+                    <input type="radio" name="nachos-size" value="regular" data-price="40" checked> Regular (Rs.40)
+                </label>
+                <label>
+                    <input type="radio" name="nachos-size" value="large" data-price="70"> Large (Rs.70)
+                </label>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </section>
+
+        <section id="cart">
+            <h2>Your Cart</h2>
+            <ul id="cart-items">
+                
+            </ul>
+            <p id="total-price">Total: ₹0.00</p>
+            <button id="checkout">Checkout</button>
+        </section>
+		<section id="matchdays">
+            <h2>Select Matchday</h2>
+            <p><strong>Matchday 1 - Date: 24th November</strong></p>
+            <button class="matchday-button" data-matchday="1">Matchday 1</button>
+            
+            <p><strong>Matchday 2 - Date: 3rd December</strong></p>
+            <button class="matchday-button" data-matchday="2">Matchday 2</button>
+            
+            <p><strong>Matchday 3 - Date: 20th December</strong></p>
+            <button class="matchday-button" data-matchday="3">Matchday 3</button>
+        </section>
+    </main>
+
+    <script src="services.js"></script>
+
+</body>
+</html>

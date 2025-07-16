@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>signin</title>
+	<style>
+h1,form{
+		text-align:center;
+	}
+
+.card{
+		padding:10px;
+		background-color:white;
+		border-radius:40px;
+                border-style:solid;
+
+
+	}
+body{
+		font-family:verdana;
+		position:relative;
+                top:60px;
+		left:400px;
+		width:400px;
+		height:300px;
+		background-image:url("background.jfif");
+		background-size:cover;
+		
+	}
+
+
+		
+</style>
+</head>
+<body>
+<div class="card">
+<h1>SIGN-IN</h1>
+<form action="signin.php" method="POST">
+	<label>Username</label>
+	<input type="text" name="un"><br><br>
+
+	<label>Email</label>
+	<input type="email" name="em"><br><br>
+	
+	<div class="pswd"><label>Password</label>
+	<input type="Password" name="pw"><br><br></div>
+
+	<div class="submit"><label></label>
+	<input type="submit">
+	<input type="reset"><br><br></div>
+
+	<label>Dont have an account.Create?</label>
+	<a href="signup.html" target="_blank">Sign-Up</a>
+		
+	
+</form>
+</div>
+</body>
+</html>
+

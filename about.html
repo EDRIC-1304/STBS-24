@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us</title>
+<!-- External CSS -->
+<link rel="stylesheet" href="about.css">
+<!-- Internal CSS -->
+<style>
+	/* Universal selector */
+	* {
+	box-sizing: border-box;
+	}
+	
+	/* Element selector */
+	body {
+	margin: 0;
+	font-family: Arial, sans-serif;
+	background-color: #f0f0f0;
+	}
+	
+	/* ID selector */
+	#about-section {
+	margin: 20px auto;
+	padding: 20px;
+	background-color: #fff;
+	border: 2px solid #000;
+	width: 80%;
+	position: relative;
+	margin-top: 70px;
+	}
+	
+	/* Class selector */
+	.highlight {
+	background-color: green;
+	color: #333;
+	padding: 5px;
+	border-radius: 5px;
+	}
+
+	/* Grouping selector */
+	h1, p {
+	margin: 10px 0;
+	}
+	
+	/* Contextual selector */
+	#about-section h1 {
+	color: #333;
+	font-size: 28px;
+	text-align: center;
+	}
+	
+	/* Pseudo-class */
+	a:hover {
+	color: red;
+	}
+
+	/* Pseudo-element */
+	p::first-line {
+	font-weight: bold;
+	}
+	
+	/* Position properties */
+	#fixed-banner {
+	position: fixed;
+	top: 0;
+	width: 100%;
+	background-color: #333;
+	color: white;
+	text-align: center;
+	padding: 10px;
+	}
+	
+	#sticky-info {
+	position: sticky;
+	top: 10px;
+	background-color: red;
+	padding: 10px;
+	}
+
+	#footer {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	text-align: center;
+	padding: 10px;
+	background-color: #333;
+	color: white;
+	}
+</style>
+</head>
+<body>
+<!-- Inline CSS -->
+<div id="fixed-banner" style="font-size: 18px;">Welcome to Stadium Booking System</div>
+<div id="about-section">
+<h1>About Us</h1>
+<p>Your one-stop destination for securing the best seats in the<span
+class="highlight">Stadium</span>Dive into the excitement of live events, explore detailed team profiles, and discover a variety of activities happening right here.  <a
+href="#">Learn more</a> about what we do.</p>
+<div id="sticky-info">Our platform is designed to help you!</div>
+<p>Join us in creating unforgettable memories!</p>
+</div>
+<div id="footer">
+&copy; Stadium Booking
+</div>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Payment Portal</title>
+    <link rel="stylesheet" href="foodpayment.css">
+</head>
+<body>
+
+    <header>
+        <h1>Payment Portal</h1>
+    </header>
+
+    <main>
+        <section id="user-details">
+            <h2>Enter Payment Details</h2>
+            <form id="payment-form">
+				<label>Enter your booking id(without #): </label>
+				<input type="text" id="bid" name="bid"><br>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="uname" required>
+
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" required>
+
+                <label for="pin">PIN:</label>
+                <input type="password" id="pin" name="name" required>
+
+                <label for="payment-method">Payment Method:</label>
+                <select id="payment-method" name="p-method" required>
+                    <option value="gpay">GPay</option>
+                    <option value="visa">Visa</option>
+                    <option value="mastercard">Mastercard</option>
+                    <option value="paypal">PayPal</option>
+                </select><br>
+				
+				<label for="total">Total:</label><br>
+				<input id="total-box" type="number" readonly>
+                <button type="button" id="pay-now">Pay Now</button>
+            </form>
+        </section>
+
+        <section id="e-ticket" style="display:none;">
+            <h2>E-Ticket</h2>
+            <p><strong>Booking ID:</strong> <span id="booking-id"></span></p>
+            <p><strong>Username:</strong> <span id="ticket-username"></span></p>
+            <p><strong>Phone Number:</strong> <span id="ticket-phone"></span></p>
+            <p><strong>Matchday:</strong> <span id="ticket-matchday"></span></p>
+            <p><strong>Match Date:</strong> <span id="ticket-matchdate"></span></p>
+            <h3>Ordered Items</h3>
+            <ul id="ticket-items"></ul>
+            <p><strong>Total Amount:</strong> Rs. <span id="ticket-total"></span></p>
+        </section>
+    </main>
+
+    <script src="foodpayment.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f8ff;
+        }
+        .payment-container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+            text-align: center;
+        }
+        .payment-container h2 {
+            margin-bottom: 20px;
+        }
+        .payment-container label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        .payment-container input[type="text"],
+        .payment-container input[type="email"],
+        .payment-container input[type="tel"],
+        .payment-container input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .payment-methods {
+            display: flex;
+            justify-content: space-around;
+            margin: 15px 0;
+        }
+        .payment-methods img {
+            width: 50px;
+            cursor: pointer;
+        }
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .ticket-details {
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: left;
+        }
+        .back-button {
+            margin-bottom: 10px;
+            cursor: pointer;
+            color: #007bff;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-container">
+    <div class="back-button" onclick="goBack()" ><a href="booking.html">← Back to Booking</a></div>
+    <h2>Payment Portal</h2>
+
+    <form id="paymentForm">
+        <label for="username">Username:</label>
+        <input type="text" id="username" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" required>
+
+        <label for="pin">PIN:</label>
+        <input type="password" id="pin" required>
+
+        <div class="payment-methods">
+            <img src="gpay.jfif" alt="GPay" onclick="selectPaymentMethod('GPay')">
+            <img src="visa.png" alt="Visa" onclick="selectPaymentMethod('Visa')">
+            <img src="mastercard.png" alt="Mastercard" onclick="selectPaymentMethod('Mastercard')">
+            <img src="paypal.png" alt="PayPal" onclick="selectPaymentMethod('PayPal')">
+        </div>
+
+        <button type="button" class="submit-btn" onclick="processPayment()">Make Payment</button>
+    </form>
+
+<div class="ticket-details" id="ticketDetails" style="display: none;">
+		<h3>E-Ticket</h3>
+		<p><strong>Booking ID:</strong> <span id="booking-id"></span></p>
+    <p><strong>Transaction Method:</strong> <span id="transactionMethod"></span></p>
+    <p><strong>Seats:</strong> <span id="seatsList"></span></p>
+    <p><strong>Section:</strong> <span id="sectionName"></span></p> <!-- New Section Name Field -->
+    <p><strong>Username:</strong> <span id="ticketUsername"></span></p>
+    <p><strong>Email:</strong> <span id="ticketEmail"></span></p>
+    <p><strong>Phone:</strong> <span id="ticketPhone"></span></p>
+    <p><strong>Match Date:</strong> <span id="ticketMatchDate"></span></p>
+    <p><strong>Match Details:</strong> <span id="ticketMatchDetails"></span></p>
+</div>
+
+<script>
+	let data = {};
+    let selectedSeats = JSON.parse(localStorage.getItem('selectedSeats')) || [];
+	data.seats = selectedSeats.join(',');
+    let selectedPaymentMethod = null;
+    const matchDetails = JSON.parse(localStorage.getItem('matchDetails')) || {};
+    const sectionName = localStorage.getItem('sectionName') || 'Not selected'; // Retrieve Section Name
+	
+	
+	function generateBookingID() {
+		const prefix = "#BID";
+		const randomNumber = Math.floor(Math.random() * 90000) + 10000; // Generates a random 5-digit number
+		return `${prefix}${randomNumber}`;
+	}
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+		data.method = method;
+        alert("Selected Payment Method: " + method);
+    }
+
+    function processPayment() {
+		let bookingID = document.getElementById('booking-id');
+		data.bid = generateBookingID();
+		bookingID.innerText = data.bid;
+        const username = document.getElementById('username').value;
+		data.username = username;
+        const email = document.getElementById('email').value;
+		data.email = email;
+        const phone = document.getElementById('phone').value;
+		data.phone = phone;
+        const pin = document.getElementById('pin').value;
+		data.match_date = matchDetails.date;
+		data.match_details = matchDetails.match;
+		
+        if (!username || !email || !phone || !pin || !selectedPaymentMethod) {
+            alert("Please complete all fields and select a payment method.");
+            return;
+        }
+
+        displayETicket(username, email, phone);
+        saveBookedSeats();
+    }
+
+    function displayETicket(username, email, phone) {
+        document.getElementById('transactionMethod').textContent = selectedPaymentMethod;
+        document.getElementById('seatsList').textContent = selectedSeats.join(', ');
+        document.getElementById('sectionName').textContent = sectionName; // Display Section Name
+        document.getElementById('ticketUsername').textContent = username;
+        document.getElementById('ticketEmail').textContent = email;
+        document.getElementById('ticketPhone').textContent = phone;
+        document.getElementById('ticketMatchDate').textContent = matchDetails.date;
+        document.getElementById('ticketMatchDetails').textContent = matchDetails.match;
+
+        document.getElementById('paymentForm').style.display = 'none';
+        document.getElementById('ticketDetails').style.display = 'block';
+    }
+
+    function saveBookedSeats() {
+        let bookedSeats = JSON.parse(localStorage.getItem('bookedSeats')) || [];
+        bookedSeats = [...new Set([...bookedSeats, ...selectedSeats])];
+        localStorage.setItem('bookedSeats', JSON.stringify(bookedSeats));
+        alert("Payment Successful! Seats have been booked.");
+		fetch("insertBooking.php", {
+			method: "POST",
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(data)
+		})
+		.then(response => response.json())
+		.then(responseData => {
+			if (responseData.status === 'success') {
+				console.log("Booking data saved successfully:", responseData);
+			} else {
+				console.error("Error saving booking data:", responseData.message);
+			}
+		})
+		.catch(error => {
+			console.error("Fetch error:", error);
+		});
+    }
+
+    function goBack() {
+        window.history.back();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById('ticketMatchDate').textContent = matchDetails.date || "Date not set";
+        document.getElementById('ticketMatchDetails').textContent = matchDetails.match || "Details not set";
+    });
+</script>
+</body>
+</html>

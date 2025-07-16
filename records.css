@@ -1,0 +1,36 @@
+body{
+	display: flex;
+	flex-direction: column;
+}
+
+body{
+	align-items: center;
+	justify-content: center;
+	background-image: url('stadium.jfif');
+	background-size: cover;
+}
+
+h2, h3{
+	color: white;
+}
+th, td{
+	padding: 8px;
+}
+th{
+	background-color: #fcba03;
+}
+td{
+	background-color: #f7d679;
+}
+
+a{
+	text-decoration: none;
+	color: white;
+	font-style: bold;
+	border-radius: 15px;
+	padding: 8px;
+}
+
+a:hover{
+	background-color: black;
+}

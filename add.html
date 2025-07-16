@@ -1,0 +1,145 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>add</title>
+	<style>
+	.card-location{
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+}
+
+	.card-container{
+position: relative;
+display: flex;
+justify-content: center;
+align-items: center;
+max-width: 800px;
+flex-wrap: wrap;
+z-index: 1;
+}
+	.card{
+background: rgba(255,255,255,0.35);
+position: relative;
+width: 600px;
+height: auto;
+margin: 30px;
+box-shadow: 20px 20px 50px rgba(0,0,0,0.5);
+border-radius: 15px;
+overfolw: hidden;
+display: flex;
+justify-content: center;
+align-items: center;
+border-top: 1px solid rgba(255,255,255,0.8);
+border-left: 1px solid rgba(255,255,255,0.8);
+backdrop-filter: blur(5px);
+}
+
+	h1,form{
+		
+		text-align:center;
+		
+	}
+
+	h1{
+		font-family:verdana;
+	}
+
+	form{
+		font-size:20px;
+	
+		
+	}
+	
+	body{
+		margin: 0;
+      		padding: 0;
+		background-image:url("background.jfif");
+		background-size:cover;
+		background-position: center center;
+      		background-repeat: no-repeat;
+
+	}
+	</style>
+
+</head>
+
+<body>
+<div class="card-location">
+<div class="card-container">
+<div class="card">
+
+<form>
+<h1>ADD STADIUM</h1>
+	<label>Contact Name:</label>
+		<input type="text" placeholder="Enter Your Name" ><br><br>
+
+	<label>Contact Email:</label>
+		<input type="email"  placeholder="Enter Your Email"><br><br>
+
+	<label>Contact Number:</label>
+		<input type="number"  placeholder="Enter Phone Number "><br><br>
+	
+	<label>Event Date:</label>
+		<input type="date"><br><br>
+
+	<label>Event Time:</label>
+		<input type="time"><br><br>
+
+
+	<label>Capacity(between 500 to 20000):</label>
+	<input type="range" id="hei" name="height" min="50" max="250"><br><br>
+
+		
+
+	<label>Type of Stadium:</label>
+	<select>
+		<option value="Football">Football</option>
+		<option value="Basketball">Basketball</option>
+		<option value="Multi-purpose">Multi-purpose</option>
+		<option value="Other">Other</option>
+	</select><br><br>
+
+
+	<label>Surface Type:</label><br>
+		<input type="radio" id="g" name="surface" value="Grass"> Grass
+		<input type="radio" id="t" name="surface" value="Turf"> Turf
+		<input type="radio" id="s" name="surface" value="Synthetic"> Synathetic
+		<input type="radio" id="o" name="surface" value="Other"> Other<br><br>
+
+
+
+
+	<label>Amenities:</label><br>
+		<input type="checkbox" id="p" name="amenities" value="Parking">Parking Available
+		<input type="checkbox" id="i" name="amenities" value="Vip">VIP boxes
+		<input type="checkbox" id="c" name="amenities" value="Concession">Quality Concessions<br><br>
+		
+	<label>Stadium image(JPG Format)</label>
+		<input type="file"><br><br>
+
+		<input type="submit">
+		<input type="reset"><br><br>
+
+
+
+
+</form>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
